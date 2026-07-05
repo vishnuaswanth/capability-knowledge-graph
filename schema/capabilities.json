@@ -1,0 +1,16 @@
+{
+  "capabilities": [
+    { "id": "web-scraping-browser", "label": "Browser-based web scraping", "description": "Extracting data from a website by driving a browser; used when there is no API or DB access." },
+    { "id": "web-scraping-api", "label": "API/DB-based data extraction", "description": "Pulling data via an available API or direct database access, no browser needed." },
+    { "id": "desktop-automation", "label": "Desktop app automation", "description": "Automating an installed desktop application via UI automation." },
+    { "id": "auth-handling", "label": "Authenticated session handling", "description": "Logging in or maintaining a session as part of an automated flow." },
+    { "id": "dashboarding-realtime", "label": "Real-time dashboarding", "description": "Live-updating visual dashboards." },
+    { "id": "dashboarding-static", "label": "Periodic reporting dashboards", "description": "Scheduled or periodic snapshot dashboards and reports." },
+    { "id": "workflow-automation", "label": "Approval / workflow automation", "description": "Automating multi-step processes, often including human approval steps." },
+    { "id": "ocr-extraction", "label": "Document / OCR extraction", "description": "Extracting text or data from scanned documents, PDFs, or images." },
+    { "id": "conversational-ai", "label": "Conversational AI / chatbots", "description": "LLM-based chat or support assistants." },
+    { "id": "etl-pipeline", "label": "ETL / data pipeline engineering", "description": "Batch or streaming pipelines moving and transforming data between systems." },
+    { "id": "ml-prediction", "label": "ML / predictive modeling", "description": "Building models that forecast or classify based on historical data." },
+    { "id": "integration-middleware", "label": "System integration / middleware", "description": "Connecting two or more systems that don't natively talk to each other." }
+  ]
+}

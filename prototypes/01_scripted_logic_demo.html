@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Engine — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151c;
+    --surface:#191e28;
+    --surface-2:#212836;
+    --border:#2b3242;
+    --text-primary:#e9edf3;
+    --text-secondary:#8b93a7;
+    --text-faint:#5c6478;
+    --accent-teal:#45d8c4;
+    --accent-teal-dim:rgba(69,216,196,0.15);
+    --accent-amber:#f2b84b;
+    --accent-violet:#8b87f5;
+    --accent-rose:#f2708a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  .shell{
+    max-width:1180px;
+    margin:0 auto;
+    padding:28px 24px 40px;
+  }
+  header.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:22px;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    color:var(--accent-teal);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .reset-btn{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    color:var(--text-secondary);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    padding:9px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .reset-btn:hover{ color:var(--text-primary); border-color:var(--accent-teal); }
+
+  .layout{
+    display:grid;
+    grid-template-columns:1fr 300px;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{ grid-template-columns:1fr; }
+  }
+
+  .chat-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    height:640px;
+  }
+  #chat{
+    flex:1;
+    overflow-y:auto;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  #chat::-webkit-scrollbar{ width:8px; }
+  #chat::-webkit-scrollbar-thumb{ background:var(--surface-2); border-radius:4px; }
+
+  .msg{ display:flex; max-width:100%; }
+  .msg.user{ justify-content:flex-end; }
+  .bubble{
+    max-width:82%;
+    padding:12px 15px;
+    border-radius:12px;
+    font-size:14.5px;
+    line-height:1.5;
+  }
+  .msg.assistant .bubble{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-top-left-radius:3px;
+  }
+  .msg.user .bubble{
+    background:var(--accent-teal-dim);
+    border:1px solid rgba(69,216,196,0.35);
+    color:var(--text-primary);
+    border-top-right-radius:3px;
+  }
+
+  .opt-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .opt-btn{
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    padding:8px 13px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .opt-btn:hover{ border-color:var(--accent-teal); color:var(--accent-teal); }
+  .opt-btn:disabled{ opacity:0.35; cursor:default; }
+  .opt-btn.chosen{ border-color:var(--accent-teal); background:var(--accent-teal-dim); color:var(--accent-teal); }
+
+  .chips{
+    display:flex; gap:8px; flex-wrap:wrap; padding:0 22px 14px;
+  }
+  .chip{
+    background:transparent;
+    border:1px dashed var(--border);
+    color:var(--text-secondary);
+    font-size:12.5px;
+    padding:7px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .chip:hover{ border-color:var(--accent-violet); color:var(--accent-violet); border-style:solid; }
+
+  .input-row{
+    display:flex;
+    gap:10px;
+    padding:14px 18px 18px;
+    border-top:1px solid var(--border);
+  }
+  #userInput{
+    flex:1;
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:var(--text-primary);
+    padding:11px 14px;
+    border-radius:9px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+  }
+  #userInput:focus{ outline:none; border-color:var(--accent-teal); }
+  #userInput:disabled{ opacity:0.5; }
+  #sendBtn{
+    background:var(--accent-teal);
+    border:none;
+    color:#0d1015;
+    font-weight:600;
+    font-size:13.5px;
+    padding:0 20px;
+    border-radius:9px;
+    cursor:pointer;
+  }
+  #sendBtn:disabled{ opacity:0.4; cursor:default; }
+
+  /* match card */
+  .match-card{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:16px 17px;
+    margin-top:2px;
+  }
+  .match-card .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .match-card .proj-name{ font-family:'Space Grotesk',sans-serif; font-size:15.5px; font-weight:600; }
+  .match-card .score{
+    font-family:'JetBrains Mono',monospace;
+    font-size:22px;
+    font-weight:700;
+    color:var(--accent-amber);
+    line-height:1;
+  }
+  .match-card .score-label{ font-size:10px; color:var(--text-faint); text-align:right; letter-spacing:0.06em; text-transform:uppercase; margin-top:2px;}
+  .evidence{ margin:10px 0 0; padding:0; list-style:none; }
+  .evidence li{
+    font-size:13px; color:var(--text-secondary); padding:5px 0 5px 16px; position:relative;
+  }
+  .evidence li::before{ content:"—"; position:absolute; left:0; color:var(--accent-teal); }
+  .poc-line{
+    margin-top:12px; padding-top:12px; border-top:1px solid var(--border);
+    font-size:13px; color:var(--text-secondary);
+  }
+  .poc-line b{ color:var(--text-primary); font-weight:600; }
+  .follow-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:13px; }
+  .follow-btn{
+    background:transparent;
+    border:1px solid var(--accent-teal);
+    color:var(--accent-teal);
+    font-size:12.5px;
+    padding:7px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .follow-btn:hover{ background:var(--accent-teal-dim); }
+  .follow-btn:disabled{ opacity:0.35; cursor:default; }
+
+  .portfolio-card, .dash-card, .draft-card{
+    background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:15px 17px; margin-top:2px;
+  }
+  .portfolio-card h4, .dash-card h4, .draft-card h4{
+    margin:0 0 10px; font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600;
+  }
+  .p-row{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .p-row:last-child{ border-bottom:none; }
+  .p-row .pname{ color:var(--text-primary); }
+  .p-row .pout{ color:var(--text-secondary); text-align:right; max-width:60%; }
+
+  .bar-row{ margin-bottom:11px; }
+  .bar-label{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-secondary); margin-bottom:5px; }
+  .bar-track{ background:var(--surface-2); border-radius:5px; height:8px; overflow:hidden; }
+  .bar-fill{ height:100%; background:var(--accent-violet); border-radius:5px; width:0%; transition:width .8s ease; }
+
+  .draft-card textarea{
+    width:100%; min-height:120px; background:var(--surface-2); border:1px solid var(--border);
+    color:var(--text-primary); border-radius:8px; padding:11px; font-family:'Inter',sans-serif; font-size:13px; resize:vertical;
+  }
+  .copy-btn{
+    margin-top:8px; background:var(--accent-teal); border:none; color:#0d1015; font-weight:600;
+    font-size:12.5px; padding:7px 13px; border-radius:7px; cursor:pointer;
+  }
+
+  /* graph panel */
+  .graph-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px 16px;
+    position:sticky;
+    top:20px;
+  }
+  .graph-panel .g-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .g-node{
+    background:var(--bg);
+    border:1.5px solid var(--border);
+    border-radius:9px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    transition:all .35s ease;
+  }
+  .g-node .g-label{ font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; }
+  .g-node .g-value{ font-size:13px; color:var(--text-secondary); margin-top:3px; font-family:'JetBrains Mono',monospace; min-height:16px; }
+  .g-node.active{
+    border-color:var(--accent-teal);
+    box-shadow:0 0 0 3px var(--accent-teal-dim);
+  }
+  .g-node.active .g-value{ color:var(--accent-teal); }
+  .g-edge{ width:2px; height:14px; background:var(--border); margin:0 0 8px 20px; transition:background .35s ease; }
+  .g-edge.active{ background:var(--accent-teal); }
+
+  footer.note{
+    margin-top:16px;
+    font-size:12px;
+    color:var(--text-faint);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Match engine — prototype · mock data</div>
+      <h1>Ask what you need. We'll find who's already solved it.</h1>
+    </div>
+    <button class="reset-btn" id="resetBtn">↺ RESET DEMO</button>
+  </header>
+
+  <div class="layout">
+    <div class="chat-panel">
+      <div id="chat"></div>
+      <div class="chips" id="chips"></div>
+      <div class="input-row">
+        <input id="userInput" type="text" placeholder="Describe what you need, or pick a suggestion above...">
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+    <div class="graph-panel">
+      <div class="g-title">Live match graph</div>
+      <div class="g-node" id="node-req"><div class="g-label">Your requirement</div><div class="g-value" id="val-req">—</div></div>
+      <div class="g-edge" id="edge-1"></div>
+      <div class="g-node" id="node-cap"><div class="g-label">Resolved capability</div><div class="g-value" id="val-cap">—</div></div>
+      <div class="g-edge" id="edge-2"></div>
+      <div class="g-node" id="node-proj"><div class="g-label">Matched project</div><div class="g-value" id="val-proj">—</div></div>
+      <div class="g-edge" id="edge-3"></div>
+      <div class="g-node" id="node-poc"><div class="g-label">Point of contact</div><div class="g-value" id="val-poc">—</div></div>
+    </div>
+  </div>
+
+  <footer class="note">All projects, people, and scores below are illustrative mock data for this walkthrough.</footer>
+</div>
+
+<script>
+// ---------- Mock knowledge store ----------
+const PROJECTS = [
+  { id:'p1', name:'Vendor Portal Extractor', caps:['web-scraping-browser','auth-handling'], tools:['Playwright','Python'], poc:{name:'Priya Nair', team:'Data Automation'}, outcome:'Cut manual entry from 40 hrs/month to under 2', year:2025 },
+  { id:'p2', name:'Public Price Tracker', caps:['web-scraping-api'], tools:['Python requests','Airflow'], poc:{name:'Arjun Mehta', team:'Data Automation'}, outcome:'Automated price checks across 200 SKUs daily', year:2024 },
+  { id:'p3', name:'Legacy Desktop ERP Sync', caps:['desktop-automation'], tools:['AutoIt','Selenium'], poc:{name:'Priya Nair', team:'Data Automation'}, outcome:'Synced records from a 2009 desktop ERP nightly', year:2023 },
+  { id:'p4', name:'Sales Ops Live Dashboard', caps:['dashboarding-realtime'], tools:['Power BI','SQL'], poc:{name:'Kavya Rao', team:'BI & Analytics'}, outcome:'Live pipeline visibility for 40 reps', year:2025 },
+  { id:'p5', name:'Executive KPI Pack', caps:['dashboarding-static','reporting'], tools:['Tableau'], poc:{name:'Kavya Rao', team:'BI & Analytics'}, outcome:'Monthly board-ready KPI pack, auto-generated', year:2024 },
+  { id:'p6', name:'Invoice Approval Bot', caps:['workflow-automation','ocr-extraction'], tools:['UiPath','Azure OCR'], poc:{name:'Rohit Sen', team:'RPA & Process'}, outcome:'Approval cycle time down from 5 days to 6 hours', year:2025 },
+  { id:'p7', name:'Inventory OCR Digitization', caps:['ocr-extraction'], tools:['Azure OCR','Python'], poc:{name:'Rohit Sen', team:'RPA & Process'}, outcome:'Digitized 12,000 paper inventory sheets', year:2023 },
+  { id:'p8', name:'Support Chatbot', caps:['conversational-ai'], tools:['Claude API','RAG'], poc:{name:'Meera Iyer', team:'AI Applications'}, outcome:'Deflected 35% of tier-1 support tickets', year:2026 },
+];
+const CAP_LABEL = {
+  'web-scraping-browser':'Browser-based web scraping',
+  'web-scraping-api':'API/DB-based data extraction',
+  'desktop-automation':'Desktop app automation',
+  'auth-handling':'Authenticated session handling',
+  'dashboarding-realtime':'Real-time dashboarding',
+  'dashboarding-static':'Periodic reporting dashboards',
+  'reporting':'Structured reporting',
+  'workflow-automation':'Approval / workflow automation',
+  'ocr-extraction':'Document / OCR extraction',
+  'conversational-ai':'Conversational AI / chatbots',
+};
+
+const chatEl = document.getElementById('chat');
+const chipsEl = document.getElementById('chips');
+const inputEl = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+
+let state = { stage:'idle', scenario:null, answers:{} };
+
+function addMessage(sender, node){
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + sender;
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  if (typeof node === 'string') bubble.innerHTML = node; else bubble.appendChild(node);
+  wrap.appendChild(bubble);
+  chatEl.appendChild(wrap);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  return bubble;
+}
+
+function addOptions(bubble, options, onPick){
+  const row = document.createElement('div');
+  row.className = 'opt-row';
+  const btns = [];
+  options.forEach(opt=>{
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = ()=>{
+      btns.forEach(x=>x.disabled=true);
+      b.classList.add('chosen');
+      onPick(opt);
+    };
+    btns.push(b);
+    row.appendChild(b);
+  });
+  bubble.appendChild(row);
+}
+
+function setChips(list){
+  chipsEl.innerHTML = '';
+  list.forEach(c=>{
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = c.label;
+    b.onclick = ()=>{ echoUser(c.label); handleIntent(c.key); };
+    chipsEl.appendChild(b);
+  });
+}
+
+function echoUser(text){ addMessage('user', escapeHtml(text)); }
+function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+function lockInput(locked){
+  inputEl.disabled = locked;
+  sendBtn.disabled = locked;
+  inputEl.placeholder = locked ? 'Choose an option above to continue...' : 'Describe what you need, or pick a suggestion above...';
+}
+
+// ---------- Graph panel ----------
+function resetGraph(){
+  ['req','cap','proj','poc'].forEach(k=>{
+    document.getElementById('node-'+k).classList.remove('active');
+    document.getElementById('val-'+k).textContent = '—';
+  });
+  ['edge-1','edge-2','edge-3'].forEach(id=>document.getElementById(id).classList.remove('active'));
+}
+function setGraphNode(key, value, edgeIdBefore){
+  document.getElementById('node-'+key).classList.add('active');
+  document.getElementById('val-'+key).textContent = value;
+  if (edgeIdBefore) document.getElementById(edgeIdBefore).classList.add('active');
+}
+
+// ---------- Intent classification ----------
+function classify(text){
+  const t = text.toLowerCase();
+  if (/scrape|scraping|extract|fetch data|pull data|data from|crawl/.test(t)) return 'extraction';
+  if (/dashboard|visuali|report|kpi|metrics/.test(t)) return 'dashboard';
+  if (/automat|workflow|approval|process/.test(t)) return 'automation';
+  if (/chatbot|conversational|support bot/.test(t)) return 'chatbot';
+  return null;
+}
+
+const STARTERS = [
+  { key:'extraction', label:'Fetch data from a vendor application' },
+  { key:'dashboard', label:'Build a live sales dashboard' },
+  { key:'automation', label:'Automate an approval workflow' },
+];
+
+function handleIntent(scenario, rawText){
+  state = { stage:'clarify', scenario, answers:{}, requirementText: rawText || STARTERS.find(s=>s.key===scenario)?.label };
+  resetGraph();
+  setGraphNode('req', truncate(state.requirementText, 34));
+  runScenario(scenario);
+}
+function truncate(s,n){ return s.length>n ? s.slice(0,n-1)+'…' : s; }
+
+function runScenario(scenario){
+  if (scenario === 'extraction') return runExtractionFlow();
+  if (scenario === 'dashboard') return runDashboardFlow();
+  if (scenario === 'automation') return runAutomationFlow();
+  if (scenario === 'chatbot') return finishMatch(['conversational-ai']);
+}
+
+// ---- Extraction flow (the flagship, fully branched example) ----
+function runExtractionFlow(){
+  lockInput(true);
+  const b = addMessage('assistant', 'Got it — before I match this, quick question: <b>is the application web-based, desktop, or mobile?</b>');
+  addOptions(b, ['Web','Desktop','Mobile','Not sure'], (choice)=>{
+    if (choice === 'Not sure'){
+      const b2 = addMessage('assistant', "No worries — does it open in a browser window, or is it a program you install (like an .exe)?");
+      addOptions(b2, ['Opens in a browser','Installed program'], (c2)=>{
+        state.answers.appType = c2 === 'Opens in a browser' ? 'Web' : 'Desktop';
+        afterAppType();
+      });
+    } else {
+      state.answers.appType = choice;
+      afterAppType();
+    }
+  });
+}
+function afterAppType(){
+  if (state.answers.appType === 'Desktop'){
+    return finishMatch(['desktop-automation']);
+  }
+  const b = addMessage('assistant', "Do you have API or database access to this data, or only the page/UI?");
+  addOptions(b, ['API or DB access','UI only','Not sure'], (choice)=>{
+    state.answers.access = choice === 'Not sure' ? 'UI only' : choice;
+    if (state.answers.access === 'API or DB access'){
+      return finishMatch(['web-scraping-api']);
+    }
+    const b2 = addMessage('assistant', "Last one — does reaching this data require logging in?");
+    addOptions(b2, ['Yes','No'], (c2)=>{
+      const caps = ['web-scraping-browser'];
+      if (c2 === 'Yes') caps.push('auth-handling');
+      finishMatch(caps);
+    });
+  });
+}
+
+// ---- Dashboard flow ----
+function runDashboardFlow(){
+  lockInput(true);
+  const b = addMessage('assistant', "Quick check — does this need to update in <b>real time</b>, or is a periodic snapshot (daily/weekly) fine?");
+  addOptions(b, ['Real-time','Periodic snapshot','Not sure'], (choice)=>{
+    const caps = choice === 'Real-time' ? ['dashboarding-realtime'] : ['dashboarding-static'];
+    finishMatch(caps);
+  });
+}
+
+// ---- Automation flow ----
+function runAutomationFlow(){
+  lockInput(true);
+  const b = addMessage('assistant', "Does this involve human approval/sign-off steps, or should it run fully end-to-end without a person in the loop?");
+  addOptions(b, ['Has approval steps','Fully automatic'], ()=>{
+    const b2 = addMessage('assistant', "Are there documents involved that need text pulled out — invoices, forms, scans?");
+    addOptions(b2, ['Yes','No'], (c2)=>{
+      const caps = ['workflow-automation'];
+      if (c2 === 'Yes') caps.push('ocr-extraction');
+      finishMatch(caps);
+    });
+  });
+}
+
+// ---------- Matching ----------
+function computeMatches(caps){
+  return PROJECTS.map(p=>{
+    const overlap = p.caps.filter(c=>caps.includes(c));
+    const score = Math.round((overlap.length / caps.length) * 100);
+    return { project:p, score, overlap };
+  }).filter(m=>m.score>0).sort((a,b)=> b.score - a.score || b.project.year - a.project.year);
+}
+
+function finishMatch(caps){
+  lockInput(false);
+  const capLabels = caps.map(c=>CAP_LABEL[c]).join(' + ');
+  setGraphNode('cap', capLabels, 'edge-1');
+
+  const matches = computeMatches(caps);
+  if (!matches.length){
+    addMessage('assistant', "This doesn't line up with anything in the store yet — this looks like new territory. I'd suggest flagging it directly to the automation lead to scope from scratch.");
+    setChips(STARTERS);
+    return;
+  }
+  const top = matches[0];
+  setGraphNode('proj', top.project.name, 'edge-2');
+  setGraphNode('poc', top.project.poc.name, 'edge-3');
+
+  const card = document.createElement('div');
+  card.className = 'match-card';
+  card.innerHTML = `
+    <div class="top">
+      <div>
+        <div class="proj-name">${top.project.name}</div>
+        <div style="font-size:12px;color:var(--text-faint);margin-top:2px;">${top.project.tools.join(' · ')} · ${top.project.year}</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="score">${top.score}%</div>
+        <div class="score-label">capability match</div>
+      </div>
+    </div>
+    <ul class="evidence">
+      ${top.overlap.map(c=>`<li>Shared capability: ${CAP_LABEL[c]}</li>`).join('')}
+      <li>Outcome: ${top.project.outcome}</li>
+    </ul>
+    <div class="poc-line">Point of contact: <b>${top.project.poc.name}</b> — ${top.project.poc.team}</div>
+  `;
+  const actions = document.createElement('div');
+  actions.className = 'follow-actions';
+  const btnPortfolio = mkFollowBtn(`Show ${top.project.poc.name.split(' ')[0]}'s portfolio`);
+  const btnDash = mkFollowBtn(`Show ${top.project.poc.team} dashboard`);
+  const btnDraft = mkFollowBtn('Draft intro message');
+  actions.appendChild(btnPortfolio); actions.appendChild(btnDash); actions.appendChild(btnDraft);
+  card.appendChild(actions);
+
+  const bubble = addMessage('assistant', 'Here\'s the closest match I found, with the reasoning behind it:');
+  bubble.appendChild(card);
+
+  if (matches.length > 1){
+    const second = matches[1];
+    const b2 = addMessage('assistant', `Worth a look too: <b>${second.project.name}</b> (${second.score}% match, ${second.project.poc.name} — ${second.project.poc.team}).`);
+  }
+
+  btnPortfolio.onclick = ()=>{ btnPortfolio.disabled=true; showPortfolio(top.project.poc); };
+  btnDash.onclick = ()=>{ btnDash.disabled=true; showTeamDashboard(top.project.poc.team); };
+  btnDraft.onclick = ()=>{ btnDraft.disabled=true; showDraft(top, capLabels); };
+
+  setChips(STARTERS);
+}
+function mkFollowBtn(label){ const b=document.createElement('button'); b.className='follow-btn'; b.textContent=label; return b; }
+
+function showPortfolio(poc){
+  const projects = PROJECTS.filter(p=>p.poc.name===poc.name);
+  const card = document.createElement('div');
+  card.className = 'portfolio-card';
+  card.innerHTML = `<h4>${poc.name} — ${poc.team} — ${projects.length} project${projects.length>1?'s':''} on record</h4>` +
+    projects.map(p=>`<div class="p-row"><span class="pname">${p.name} (${p.year})</span><span class="pout">${p.outcome}</span></div>`).join('');
+  addMessage('assistant', card);
+}
+
+function showTeamDashboard(team){
+  const teams = {};
+  PROJECTS.forEach(p=>{ teams[p.poc.team] = (teams[p.poc.team]||0) + 1; });
+  const max = Math.max(...Object.values(teams));
+  const card = document.createElement('div');
+  card.className = 'dash-card';
+  card.innerHTML = `<h4>Projects delivered by team</h4>`;
+  addMessage('assistant', card);
+  Object.entries(teams).forEach(([name,count])=>{
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `<div class="bar-label"><span>${name}${name===team?' (matched team)':''}</span><span>${count}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="background:${name===team?'var(--accent-teal)':'var(--accent-violet)'}"></div></div>`;
+    card.appendChild(row);
+    requestAnimationFrame(()=>{ row.querySelector('.bar-fill').style.width = (count/max*100)+'%'; });
+  });
+}
+
+function showDraft(match, capLabels){
+  const card = document.createElement('div');
+  card.className = 'draft-card';
+  const first = match.project.poc.name.split(' ')[0];
+  const text = `Hi ${first},\n\nWe've got a new requirement that looks close to your work on "${match.project.name}": ${state.requirementText}.\n\nThe capability match came out at ${match.score}% (shared: ${capLabels}). Could we grab 15 minutes to see if this pattern fits, or what would need to change?\n\nThanks!`;
+  card.innerHTML = `<h4>Draft message to ${match.project.poc.name}</h4><textarea readonly>${text}</textarea><br><button class="copy-btn">Copy to clipboard</button>`;
+  addMessage('assistant', card);
+  card.querySelector('.copy-btn').onclick = (e)=>{
+    navigator.clipboard.writeText(text).then(()=>{ e.target.textContent = 'Copied ✓'; setTimeout(()=>e.target.textContent='Copy to clipboard', 1500); });
+  };
+}
+
+// ---------- Free text input ----------
+function handleFreeText(){
+  const val = inputEl.value.trim();
+  if (!val) return;
+  echoUser(val);
+  inputEl.value = '';
+  const scenario = classify(val);
+  if (scenario){
+    handleIntent(scenario, val);
+  } else {
+    addMessage('assistant', "I don't recognize that need yet in this prototype — try one of these, or rephrase:");
+    setChips(STARTERS);
+  }
+}
+sendBtn.onclick = handleFreeText;
+inputEl.addEventListener('keydown', e=>{ if (e.key==='Enter') handleFreeText(); });
+
+document.getElementById('resetBtn').onclick = init;
+
+function init(){
+  chatEl.innerHTML = '';
+  resetGraph();
+  lockInput(false);
+  state = { stage:'idle', scenario:null, answers:{} };
+  addMessage('assistant', "Hi — tell me what you're trying to build or a problem you need solved, and I'll check what the team has already done that's close to it.");
+  setChips(STARTERS);
+}
+init();
+</script>
+</body>
+</html>

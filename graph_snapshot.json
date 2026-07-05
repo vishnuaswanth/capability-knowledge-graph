@@ -1,0 +1,1508 @@
+{
+  "nodes": [
+    {
+      "key": [
+        "capability",
+        "web-scraping-browser"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Browser-based web scraping",
+        "description": "Extracting data from a website by driving a browser; used when there is no API or DB access."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "web-scraping-api"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "API/DB-based data extraction",
+        "description": "Pulling data via an available API or direct database access, no browser needed."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "desktop-automation"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Desktop app automation",
+        "description": "Automating an installed desktop application via UI automation."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "auth-handling"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Authenticated session handling",
+        "description": "Logging in or maintaining a session as part of an automated flow."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "dashboarding-realtime"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Real-time dashboarding",
+        "description": "Live-updating visual dashboards."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "dashboarding-static"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Periodic reporting dashboards",
+        "description": "Scheduled or periodic snapshot dashboards and reports."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "workflow-automation"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Approval / workflow automation",
+        "description": "Automating multi-step processes, often including human approval steps."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "ocr-extraction"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Document / OCR extraction",
+        "description": "Extracting text or data from scanned documents, PDFs, or images."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "conversational-ai"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "Conversational AI / chatbots",
+        "description": "LLM-based chat or support assistants."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "etl-pipeline"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "ETL / data pipeline engineering",
+        "description": "Batch or streaming pipelines moving and transforming data between systems."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "ml-prediction"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "ML / predictive modeling",
+        "description": "Building models that forecast or classify based on historical data."
+      }
+    },
+    {
+      "key": [
+        "capability",
+        "integration-middleware"
+      ],
+      "data": {
+        "type": "capability",
+        "label": "System integration / middleware",
+        "description": "Connecting two or more systems that don't natively talk to each other."
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p1"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p1",
+        "name": "Internal Erp \u2014 Pipeline",
+        "tools": [
+          "Playwright",
+          "Power BI"
+        ],
+        "outcome": "Gave 12000 stakeholders live visibility into a process that was previously opaque",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Kavya Rao"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Kavya Rao",
+        "team": "BI & Analytics"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p2"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p2",
+        "name": "Compliance Filing System \u2014 Automation",
+        "tools": [
+          "OAuth2 client"
+        ],
+        "outcome": "Gave 40 stakeholders live visibility into a process that was previously opaque",
+        "year": 2026,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Neha Kulkarni"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Neha Kulkarni",
+        "team": "BI & Analytics"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p3"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p3",
+        "name": "Customer Support Queue \u2014 Pipeline",
+        "tools": [
+          "dbt"
+        ],
+        "outcome": "Digitized 200 paper-based records",
+        "year": 2024,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Priya Nair"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Priya Nair",
+        "team": "Data Automation"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p4"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p4",
+        "name": "Hr Onboarding Flow \u2014 Sync",
+        "tools": [
+          "Tableau",
+          "Airflow"
+        ],
+        "outcome": "Gave 12000 stakeholders live visibility into a process that was previously opaque",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Arjun Mehta"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Arjun Mehta",
+        "team": "Data Automation"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p5"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p5",
+        "name": "Hr Onboarding Flow \u2014 Bot",
+        "tools": [
+          "Power Automate",
+          "Airflow"
+        ],
+        "outcome": "Automated 200 recurring checks that were previously done by hand",
+        "year": 2025,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Farhan Ali"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Farhan Ali",
+        "team": "Data Automation"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p6"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p6",
+        "name": "Hr Onboarding Flow \u2014 Extractor",
+        "tools": [
+          "Session cookie manager",
+          "Airflow"
+        ],
+        "outcome": "Reduced turnaround time from 40 days to 1 hours",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Sanjay Iyer"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Sanjay Iyer",
+        "team": "RPA & Process"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p7"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p7",
+        "name": "Logistics Tracker \u2014 Dashboard",
+        "tools": [
+          "SikuliX",
+          "Claude API"
+        ],
+        "outcome": "Reduced turnaround time from 30 days to 6 hours",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p8"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p8",
+        "name": "Inventory System \u2014 Automation",
+        "tools": [
+          "Selenium"
+        ],
+        "outcome": "Automated 12000 recurring checks that were previously done by hand",
+        "year": 2026,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Ananya Bose"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Ananya Bose",
+        "team": "Data Science"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p9"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p9",
+        "name": "Finance Ledger \u2014 Pipeline",
+        "tools": [
+          "scikit-learn",
+          "Tesseract"
+        ],
+        "outcome": "Gave 40 stakeholders live visibility into a process that was previously opaque",
+        "year": 2026,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p10"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p10",
+        "name": "Logistics Tracker \u2014 Automation",
+        "tools": [
+          "UiPath",
+          "Tableau"
+        ],
+        "outcome": "Cut manual effort from 20hrs/month to under 1",
+        "year": 2026,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p11"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p11",
+        "name": "Logistics Tracker \u2014 Bot",
+        "tools": [
+          "Camunda"
+        ],
+        "outcome": "Reduced turnaround time from 20 days to 6 hours",
+        "year": 2025,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p12"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p12",
+        "name": "Logistics Tracker \u2014 Automation",
+        "tools": [
+          "Excel + Power Query",
+          "Airflow"
+        ],
+        "outcome": "Reduced turnaround time from 30 days to 6 hours",
+        "year": 2025,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p13"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p13",
+        "name": "Customer Support Queue \u2014 Bot",
+        "tools": [
+          "Claude API",
+          "Airflow"
+        ],
+        "outcome": "Gave 1000 stakeholders live visibility into a process that was previously opaque",
+        "year": 2026,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Dev Kapoor"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Dev Kapoor",
+        "team": "Platform Engineering"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p14"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p14",
+        "name": "Vendor Portal \u2014 Extractor",
+        "tools": [
+          "Excel + Power Query"
+        ],
+        "outcome": "Gave 12000 stakeholders live visibility into a process that was previously opaque",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "person",
+        "Rohit Sen"
+      ],
+      "data": {
+        "type": "person",
+        "name": "Rohit Sen",
+        "team": "RPA & Process"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p15"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p15",
+        "name": "Marketing Analytics Tool \u2014 Extractor",
+        "tools": [
+          "Claude API",
+          "SikuliX"
+        ],
+        "outcome": "Reduced turnaround time from 5 days to 1 hours",
+        "year": 2024,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p16"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p16",
+        "name": "Marketing Analytics Tool \u2014 Dashboard",
+        "tools": [
+          "Power Automate",
+          "XGBoost"
+        ],
+        "outcome": "Cut manual effort from 30hrs/month to under 1",
+        "year": 2025,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p17"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p17",
+        "name": "Finance Ledger \u2014 Automation",
+        "tools": [
+          "Claude API"
+        ],
+        "outcome": "Cut manual effort from 20hrs/month to under 1",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p18"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p18",
+        "name": "Finance Ledger \u2014 Bot",
+        "tools": [
+          "Python requests",
+          "RAG pipeline"
+        ],
+        "outcome": "Automated 12000 recurring checks that were previously done by hand",
+        "year": 2026,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p19"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p19",
+        "name": "Hr Onboarding Flow \u2014 Dashboard",
+        "tools": [
+          "Postman/Newman"
+        ],
+        "outcome": "Digitized 50 paper-based records",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p20"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p20",
+        "name": "Finance Ledger \u2014 Extractor",
+        "tools": [
+          "Zapier"
+        ],
+        "outcome": "Automated 12000 recurring checks that were previously done by hand",
+        "year": 2024,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p21"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p21",
+        "name": "Marketing Analytics Tool \u2014 Automation",
+        "tools": [
+          "OAuth2 client"
+        ],
+        "outcome": "Cut manual effort from 20hrs/month to under 1",
+        "year": 2024,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p22"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p22",
+        "name": "Vendor Portal \u2014 Extractor",
+        "tools": [
+          "Azure OCR"
+        ],
+        "outcome": "Digitized 1000 paper-based records",
+        "year": 2026,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p23"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p23",
+        "name": "Logistics Tracker \u2014 Extractor",
+        "tools": [
+          "custom REST bridge"
+        ],
+        "outcome": "Automated 50 recurring checks that were previously done by hand",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p24"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p24",
+        "name": "Marketing Analytics Tool \u2014 Extractor",
+        "tools": [
+          "Puppeteer",
+          "Zapier"
+        ],
+        "outcome": "Cut manual effort from 20hrs/month to under 1",
+        "year": 2023,
+        "source_type": "synthetic"
+      }
+    },
+    {
+      "key": [
+        "project",
+        "p25"
+      ],
+      "data": {
+        "type": "project",
+        "id": "p25",
+        "name": "Compliance Filing System \u2014 Bot",
+        "tools": [
+          "OAuth2 client",
+          "Power Automate"
+        ],
+        "outcome": "Cut manual effort from 20hrs/month to under 2",
+        "year": 2025,
+        "source_type": "synthetic"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": [
+        "project",
+        "p1"
+      ],
+      "to": [
+        "person",
+        "Kavya Rao"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p1"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-browser"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p1"
+      ],
+      "to": [
+        "capability",
+        "dashboarding-realtime"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p2"
+      ],
+      "to": [
+        "person",
+        "Neha Kulkarni"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p2"
+      ],
+      "to": [
+        "capability",
+        "auth-handling"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p3"
+      ],
+      "to": [
+        "person",
+        "Priya Nair"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p3"
+      ],
+      "to": [
+        "capability",
+        "etl-pipeline"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p4"
+      ],
+      "to": [
+        "person",
+        "Arjun Mehta"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p4"
+      ],
+      "to": [
+        "capability",
+        "dashboarding-static"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p4"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-api"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p5"
+      ],
+      "to": [
+        "person",
+        "Farhan Ali"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p5"
+      ],
+      "to": [
+        "capability",
+        "workflow-automation"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p5"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-api"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p6"
+      ],
+      "to": [
+        "person",
+        "Sanjay Iyer"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p6"
+      ],
+      "to": [
+        "capability",
+        "auth-handling"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p6"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-api"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p7"
+      ],
+      "to": [
+        "person",
+        "Kavya Rao"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p7"
+      ],
+      "to": [
+        "capability",
+        "desktop-automation"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p7"
+      ],
+      "to": [
+        "capability",
+        "conversational-ai"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p8"
+      ],
+      "to": [
+        "person",
+        "Ananya Bose"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p8"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-browser"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p9"
+      ],
+      "to": [
+        "person",
+        "Kavya Rao"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p9"
+      ],
+      "to": [
+        "capability",
+        "ml-prediction"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p9"
+      ],
+      "to": [
+        "capability",
+        "ocr-extraction"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p10"
+      ],
+      "to": [
+        "person",
+        "Neha Kulkarni"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p10"
+      ],
+      "to": [
+        "capability",
+        "workflow-automation"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p10"
+      ],
+      "to": [
+        "capability",
+        "dashboarding-static"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p11"
+      ],
+      "to": [
+        "person",
+        "Farhan Ali"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p11"
+      ],
+      "to": [
+        "capability",
+        "workflow-automation"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p12"
+      ],
+      "to": [
+        "person",
+        "Kavya Rao"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p12"
+      ],
+      "to": [
+        "capability",
+        "dashboarding-static"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p12"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-api"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p13"
+      ],
+      "to": [
+        "person",
+        "Dev Kapoor"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p13"
+      ],
+      "to": [
+        "capability",
+        "conversational-ai"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p13"
+      ],
+      "to": [
+        "capability",
+        "etl-pipeline"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p14"
+      ],
+      "to": [
+        "person",
+        "Rohit Sen"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p14"
+      ],
+      "to": [
+        "capability",
+        "dashboarding-static"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p15"
+      ],
+      "to": [
+        "person",
+        "Sanjay Iyer"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p15"
+      ],
+      "to": [
+        "capability",
+        "conversational-ai"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p15"
+      ],
+      "to": [
+        "capability",
+        "desktop-automation"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p16"
+      ],
+      "to": [
+        "person",
+        "Sanjay Iyer"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p16"
+      ],
+      "to": [
+        "capability",
+        "workflow-automation"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p16"
+      ],
+      "to": [
+        "capability",
+        "ml-prediction"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p17"
+      ],
+      "to": [
+        "person",
+        "Farhan Ali"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p17"
+      ],
+      "to": [
+        "capability",
+        "conversational-ai"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p18"
+      ],
+      "to": [
+        "person",
+        "Sanjay Iyer"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p18"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-api"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p18"
+      ],
+      "to": [
+        "capability",
+        "conversational-ai"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p19"
+      ],
+      "to": [
+        "person",
+        "Ananya Bose"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p19"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-api"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p20"
+      ],
+      "to": [
+        "person",
+        "Arjun Mehta"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p20"
+      ],
+      "to": [
+        "capability",
+        "integration-middleware"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p21"
+      ],
+      "to": [
+        "person",
+        "Sanjay Iyer"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p21"
+      ],
+      "to": [
+        "capability",
+        "auth-handling"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p22"
+      ],
+      "to": [
+        "person",
+        "Ananya Bose"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p22"
+      ],
+      "to": [
+        "capability",
+        "ocr-extraction"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p23"
+      ],
+      "to": [
+        "person",
+        "Neha Kulkarni"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p23"
+      ],
+      "to": [
+        "capability",
+        "integration-middleware"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p24"
+      ],
+      "to": [
+        "person",
+        "Neha Kulkarni"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p24"
+      ],
+      "to": [
+        "capability",
+        "web-scraping-browser"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p24"
+      ],
+      "to": [
+        "capability",
+        "integration-middleware"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p25"
+      ],
+      "to": [
+        "person",
+        "Rohit Sen"
+      ],
+      "data": {
+        "relation": "OWNED_BY"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p25"
+      ],
+      "to": [
+        "capability",
+        "auth-handling"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    },
+    {
+      "from": [
+        "project",
+        "p25"
+      ],
+      "to": [
+        "capability",
+        "workflow-automation"
+      ],
+      "data": {
+        "relation": "DEMONSTRATES"
+      }
+    }
+  ]
+}
